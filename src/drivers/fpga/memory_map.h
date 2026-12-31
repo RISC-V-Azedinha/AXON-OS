@@ -20,12 +20,12 @@
 /* ============================================================================================================== */
 
 #define UART_BASE_ADDR      0x10000000
-#define GPIO_BASE_ADDR      0x20000000
-#define VGA_BASE_ADDR       0x30000000
-#define CLINT_BASE_ADDR     0x50000000
-#define PLIC_BASE_ADDR      0x60000000
-#define NPU_BASE_ADDR       0x90000000
-#define GPIO_BASE           0x20000000
+#define GPIO_BASE_ADDR      0x10002000
+#define VGA_BASE_ADDR       0x20000000
+#define CLINT_BASE_ADDR     0x10005000
+#define PLIC_BASE_ADDR      0x10400000
+#define NPU_BASE_ADDR       0x20020000
+#define GPIO_BASE           0x10002000
 
 /* ============================================================================================================== */
 /* GPIO: PORTAS (DIREÇÃO + PINO), DISPLAYS DE 7 SEGMENTOS E LEDs RGB                                              */

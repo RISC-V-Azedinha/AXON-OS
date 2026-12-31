@@ -186,7 +186,7 @@ peek 0x10000000
 Escreve 32 bits (`val`) no endereço físico informado (`addr`).
 
 ```
-poke 0x20000000 0xFF
+poke 0x10002104 0xFF
 ```
 
 !!! warning "Sem verificação de limites"

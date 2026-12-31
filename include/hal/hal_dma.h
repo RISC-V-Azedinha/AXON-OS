@@ -6,7 +6,7 @@
 // =============================================================================
 // DEFINIÇÕES DE HARDWARE (Baseado no bus_interconnect.vhd)
 // =============================================================================
-#define DMA_BASE_ADDR  0x40000000
+#define DMA_BASE_ADDR  0x10004000   // SoC RISC-V Azedinha v3.0+ (até a v2.5: 0x40000000)
 
 // Mapeamento dos Registradores
 typedef struct {
