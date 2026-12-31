@@ -70,12 +70,12 @@ Endereços físicos extraídos diretamente de `src/drivers/qemu/memory_map.h` e 
 |---|---|---|
 | RAM (kernel) | `0x80000000` (256 KB) | `0x80000800` (254 KB — 2 KB reservados ao bootloader) |
 | UART | `0x10000000` | `0x10000000` |
-| GPIO | — (não existe) | `0x20000000` |
-| VGA | `0x30000000` (stub) | `0x30000000` |
-| DMA | `0x40000000` (stub) | — (usa o mesmo layout de `hal_dma.h`, `0x40000000`) |
-| CLINT | `0x02000000` | `0x50000000` |
-| PLIC | `0x0c000000` | `0x60000000` |
-| NPU | `0x90000000` (stub) | `0x90000000` |
+| GPIO | — (não existe) | `0x10002000` |
+| VGA | `0x30000000` (stub) | `0x20000000` |
+| DMA | `0x40000000` (stub) | `0x10004000` (`hal_dma.h`) |
+| CLINT | `0x02000000` | `0x10005000` |
+| PLIC | `0x0c000000` | `0x10400000` |
+| NPU | `0x90000000` (stub) | `0x20020000` |
 
 !!! note "Clock base"
     QEMU roda a **10 MHz** (`SYSTEM_CLOCK_HZ = 10000000`); a FPGA roda a **100 MHz** (`SYSTEM_CLOCK_HZ = 100000000`). Isso afeta diretamente o cálculo de ciclos em `hal_timer_get_freq()`, usado por `scheduler_sleep()` para converter milissegundos em ciclos de clock.
@@ -131,7 +131,7 @@ O GPIO segue o modelo de microcontrolador: cada porta ocupa 64 bytes e tem os me
 
 ### CLINT (Core Local Interruptor)
 
-| Registrador | QEMU (offset de `CLINT_BASE = 0x02000000`) | FPGA (offset de `CLINT_BASE_ADDR = 0x50000000`) |
+| Registrador | QEMU (offset de `CLINT_BASE = 0x02000000`) | FPGA (offset de `CLINT_BASE_ADDR = 0x10005000`) |
 |---|---|---|
 | `MSIP` | `0x0000` | `0x00` |
 | `MTIMECMP_LO` | `0x4000` | `0x08` |
@@ -143,7 +143,7 @@ O QEMU usa o layout **SiFive padrão**; a FPGA usa um layout próprio, mais comp
 
 ### PLIC (Platform-Level Interrupt Controller)
 
-Layout idêntico (relativo) entre as duas plataformas — só a base muda (`0x0c000000` no QEMU, `0x60000000` na FPGA):
+Layout idêntico (relativo) entre as duas plataformas — só a base muda (`0x0c000000` no QEMU, `0x10400000` na FPGA):
 
 | Registrador | Offset (relativo à base) |
 |---|---|
@@ -167,7 +167,7 @@ Layout idêntico (relativo) entre as duas plataformas — só a base muda (`0x0c
 
 ### DMA
 
-| Offset (de `DMA_BASE_ADDR = 0x40000000`) | Registrador | Descrição |
+| Offset (de `DMA_BASE_ADDR = 0x10004000`) | Registrador | Descrição |
 |---|---|---|
 | `0x00` | `SRC` | Endereço de origem |
 | `0x04` | `DST` | Endereço de destino |
@@ -192,7 +192,7 @@ Bits de `CTRL`:
 
 ### NPU (Neural Processing Unit)
 
-Todos os offsets são relativos a `NPU_BASE_ADDR = 0x90000000`:
+Todos os offsets são relativos a `NPU_BASE_ADDR = 0x20020000`:
 
 | Offset | Registrador | Acesso | Descrição |
 |---|---|---|---|
